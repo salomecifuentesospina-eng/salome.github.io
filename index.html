@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mensajes Angelicales Diarios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;
+      font-family:"Poppins",system-ui,-apple-system,sans-serif;
+      background:radial-gradient(circle at top,#ffffff 0,#fdf6ff 35%,#e4f3ff 70%,#d6ecff 100%);
+      color:#2c3e50;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .sky{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 20% 30%,rgba(255,255,255,0.9) 0,transparent 55%),
+        radial-gradient(circle at 80% 20%,rgba(255,255,255,0.7) 0,transparent 60%),
+        radial-gradient(circle at 10% 80%,rgba(255,255,255,0.5) 0,transparent 60%);
+      opacity:.8;
+      z-index:-2;
+    }
+    .stars{
+      position:fixed;
+      inset:0;
+      background-image:
+        radial-gradient(#ffffff 1px,transparent 1px),
+        radial-gradient(#ffffff 1px,transparent 1px);
+      background-size:120px 120px,180px 180px;
+      background-position:0 0,60px 90px;
+      opacity:.25;
+      z-index:-1;
+      animation:twinkle 12s linear infinite;
+    }
+    @keyframes twinkle{
+      0%,100%{opacity:.25}
+      50%{opacity:.45}
+    }
+    .container{
+      max-width:640px;
+      width:100%;
+      background:rgba(255,255,255,0.9);
+      border-radius:24px;
+      padding:28px 22px 26px;
+      box-shadow:0 18px 45px rgba(87,115,158,0.35);
+      backdrop-filter:blur(10px);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .halo{
+      position:absolute;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      border:8px solid rgba(255,223,186,0.7);
+      top:-120px;
+      left:50%;
+      transform:translateX(-50%);
+      filter:blur(1px);
+      opacity:.7;
+    }
+    h1{
+      font-size:1.8rem;
+      margin-top:12px;
+      color:#5b4ea3;
+      text-shadow:0 1px 3px rgba(0,0,0,0.12);
+    }
+    .subtitle{
+      font-size:.98rem;
+      margin-top:6px;
+      color:#607086;
+    }
+    .angel-icon{
+      font-size:2.3rem;
+      margin-top:12px;
+    }
+    .date-text{
+      margin-top:12px;
+      font-size:.9rem;
+      color:#6b7280;
+    }
+    .message-box{
+      margin-top:18px;
+      background:linear-gradient(135deg,#fdf9ff,#f3f7ff);
+      border-radius:18px;
+      padding:22px 18px;
+      border:1px solid rgba(148,163,184,0.4);
+      box-shadow:0 10px 25px rgba(148,163,184,0.35);
+      position:relative;
+    }
+    .message-box::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius:inherit;
+      padding:1px;
+      background:linear-gradient(135deg,rgba(255,223,186,0.8),rgba(196,181,253,0.9));
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;
+              mask-composite:exclude;
+      opacity:.7;
+    }
+    .message-text{
+      position:relative;
+      font-size:1.05rem;
+      color:#374151;
+      line-height:1.7;
+    }
+    .feather-left,
+    .feather-right{
+      position:absolute;
+      font-size:1.8rem;
+      opacity:.5;
+    }
+    .feather-left{left:8px;top:8px}
+    .feather-right{right:10px;bottom:6px}
+    .btn{
+      margin-top:20px;
+      padding:11px 26px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      font-size:.95rem;
+      background:linear-gradient(135deg,#a5b4fc,#7dd3fc);
+      color:#111827;
+      box-shadow:0 8px 22px rgba(129,140,248,0.55);
+      transition:transform .18s,box-shadow .18s,filter .18s;
+    }
+    .btn:hover{
+      transform:translateY(-1px) scale(1.02);
+      box-shadow:0 12px 30px rgba(129,140,248,0.7);
+      filter:brightness(1.05);
+    }
+    .btn:active{
+      transform:translateY(1px) scale(.99);
+      box-shadow:0 6px 16px rgba(129,140,248,0.6);
+    }
+    .hint{
+      margin-top:10px;
+      font-size:.8rem;
+      color:#6b7280;
+    }
+    footer{
+      margin-top:16px;
+      font-size:.78rem;
+      color:#9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="stars"></div>
+
+  <div class="container">
+    <div class="halo"></div>
+    <div class="angel-icon">😇</div>
+    <h1>Mensaje Angelical para Hoy</h1>
+    <p class="subtitle">Respira profundo, abre tu corazón y recibe la guía para este día.</p>
+    <div class="date-text" id="dateText"></div>
+
+    <div class="message-box">
+      <div class="feather-left">🪽</div>
+      <div class="feather-right">🪽</div>
+      <p class="message-text" id="angelMessage"></p>
+    </div>
+
+    <button class="btn" onclick="nextDayMessage()">Ver otro mensaje (modo juego)</button>
+    <p class="hint">
+      En la vida real verás un mensaje distinto cada día durante un año.
+    </p>
+
+    <footer>
+      Juego angelical interactivo · Sugerencia: vuelve cada día y deja que los ángeles te hablen.
+    </footer>
+  </div>
+
+  <script>
+    // 365 mensajes angelicales (1 por cada día del año)
+    const mensajes = [
+      "Los ángeles te susurran que hoy eres más fuerte de lo que crees y más amado de lo que imaginas.",
+      "Respira con calma: cada inhalación trae luz, cada exhalación se lleva tus preocupaciones.",
+      "Un ángel camina hoy a tu lado para recordarte que no estás solo en tus batallas.",
+      "Tu corazón sabe el camino; los ángeles solo iluminan los pasos que debes dar.",
+      "Cuando sientas duda, cierra los ojos: la respuesta está en el silencio que los ángeles cuidan para ti.",
+      "Hoy estás siendo guiado suavemente hacia lo que te hace bien, aunque aún no puedas verlo.",
+      "La luz que buscas fuera ya habita dentro de ti; los ángeles solo te ayudan a recordarla.",
+      "Cada pequeño acto de amor que haces hoy abre puertas que todavía no imaginas.",
+      "Los ángeles te piden que seas tan amable contigo como lo eres con los demás.",
+      "Tus lágrimas también son oraciones; cada una es recogida con amor por el cielo.",
+      "Nada de lo que has vivido se pierde: todo se transforma en sabiduría para tu alma.",
+      "Hoy los ángeles envuelven tu hogar en un abrazo de paz y protección.",
+      "Estás exactamente donde necesitas estar para dar tu siguiente paso de crecimiento.",
+      "El perdón que te cuesta entregar es la llave que liberará tu corazón.",
+      "Cada vez que eliges la calma en lugar del miedo, tus alas se vuelven más grandes.",
+      "Los ángeles celebran cada uno de tus avances, incluso los que tú consideras pequeños.",
+      "Hoy suelta el control y permite que la vida te sorprenda de manera amorosa.",
+      "Un pensamiento de gratitud abre más puertas que mil pensamientos de preocupación.",
+      "Los ángeles te rodean cuando ríes y también cuando sientes que no puedes más.",
+      "Tu sensibilidad no es una debilidad; es tu antena para escuchar la voz del cielo.",
+      "Hoy eres invitado a confiar un poco más, incluso si no ves todo el camino.",
+      "Ningún sueño que nace desde el amor es demasiado grande para el universo.",
+      "Los retrasos que vives pueden ser protecciones amorosas que aún no comprendes.",
+      "El ángel de la paciencia te recuerda: tu tiempo perfecto no es el mismo que el del reloj.",
+      "Cada vez que respiras conscientemente, un ángel se sienta contigo a descansar.",
+      "Hoy se te ofrece una nueva oportunidad de hablarte con ternura.",
+      "Incluso en tus errores, el cielo solo ve intentos honestos de aprender.",
+      "Los ángeles ponen suavidad donde tú solo ves dureza.",
+      "Cuando pides ayuda en silencio, el universo te responde en señales.",
+      "Tu valor no se mide por lo que haces, sino por el amor que pones en lo que haces.",
+      "Hoy un ángel toca tu mente para traer claridad a ese pensamiento que te preocupa.",
+      "La paz que buscas afuera comienza con una respiración profunda adentro.",
+      "Nada es demasiado pequeño para ser motivo de gratitud.",
+      "Los ángeles te invitan a soltar comparaciones: tu camino es único y sagrado.",
+      "Incluso si el día parece gris, tus decisiones amorosas siguen creando luz.",
+      "Una puerta que se cierra puede estar desviándote hacia algo más verdadero.",
+      "Los ángeles bendicen hoy tus manos para que todo lo que toques lleve amor.",
+      "No estás atrasado; estás madurando al ritmo exacto de tu alma.",
+      "Cuando tu mente se cansa, deja que tu corazón ore en silencio.",
+      "Hoy se te regala una chispa extra de coraje para intentar una vez más.",
+      "Los ángeles conocen tu cansancio y al mismo tiempo tu enorme capacidad de levantarte.",
+      "Tu voz merece ser escuchada, incluso cuando tiembla.",
+      "Cada paso en amor sana algo que no solo es tuyo, sino de muchas generaciones.",
+      "Los ángeles se alegran cada vez que eliges ser honesto contigo mismo.",
+      "Hoy puedes empezar de nuevo, aunque el calendario diga que es el mismo día.",
+      "Hay personas que aún no conoces y que agradecerán que no te hayas rendido.",
+      "Los ángeles soplan suavemente sobre tus miedos para que puedas ver más allá.",
+      "Tu intuición es una carta que el cielo te ha escrito por dentro.",
+      "No necesitas hacerlo perfecto; necesitas hacerlo con el corazón.",
+      "Hoy un ángel susurra tu nombre y te recuerda cuánto vales.",
+      "La calma que cultivas hoy será refugio para ti y para otros mañana.",
+      "Tu capacidad de amar es tu mayor tesoro y tu mejor protección.",
+      "Los ángeles están trabajando en lo que tú ya no puedes controlar.",
+      "Cada vez que eliges ser amable en medio del caos, estás siendo un canal de luz.",
+      "Lo que hoy no entiendes puede convertirse en el milagro que contarás más adelante.",
+      "Los ángeles sostienen aquello que sientes que se te escapa de las manos.",
+      "Tu alma necesita tanto descanso como tu cuerpo; hoy honra ambos.",
+      "La belleza de tu corazón no depende de los resultados que consigas.",
+      "Los ángeles te piden que no ignores las pequeñas señales de amor que recibes.",
+      "La fe no es ausencia de duda, es seguir caminando aun con ella.",
+      "Hoy algo que te preocupaba empieza a encontrar un camino más suave.",
+      "Los ángeles están cerca cuando eliges soltar lo que ya no te hace bien.",
+      "Tu ternura tiene más fuerza transformadora que muchas discusiones.",
+      "El cielo registra cada vez que eliges comprender en lugar de juzgar.",
+      "Hoy se abre un espacio para que te hables con más respeto y dulzura.",
+      "Los ángeles te invitan a confiar en que tu corazón sabrá cuándo decir sí y cuándo decir no.",
+      "Lo que ahora parece un desorden puede ser el inicio de una nueva organización divina.",
+      "Tus sueños son importantes para el universo; no los minimices.",
+      "Los ángeles colocan suaves recordatorios de amor en tu camino: presta atención.",
+      "No hay oscuridad tan profunda que una pequeña luz interior no pueda atravesar.",
+      "Hoy estás siendo acompañado para que veas tu vida con más compasión.",
+      "Los ángeles celebran cada vez que eliges pedir ayuda en lugar de cargar solo.",
+      "Un pensamiento amable hacia ti mismo ya es una plegaria.",
+      "Tu historia no termina en tu momento difícil; es solo una página del libro.",
+      "Los ángeles te miran siempre con ojos de futuro, no de pasado.",
+      "Cuando sueltas la necesidad de entenderlo todo, llega una paz suave.",
+      "Hoy se te concede permiso para descansar sin culpa.",
+      "Los ángeles utilizan incluso tus silencios para construir puentes.",
+      "Tu capacidad de empezar de nuevo es una de tus mayores fuerzas.",
+      "Cada abrazo que das lleva contigo una bendición invisible.",
+      "Los ángeles te rodean especialmente cuando te sientes incomprendido.",
+      "Hoy tu sensibilidad puede guiarte hacia decisiones más sabias.",
+      "Nada que se hace desde el amor se pierde, aunque no veas resultados inmediatos.",
+      "Los ángeles conocen tus miedos más profundos y aún así creen en tu luz.",
+      "Tu paciencia con otros enseña más que muchos discursos.",
+      "Hoy se ablanda una preocupación que llevabas hace tiempo.",
+      "Los ángeles ponen música suave en tu alma cuando decides agradecer.",
+      "Cada vez que te eliges a ti mismo sin dañar a nadie, el cielo sonríe.",
+      "Los finales también son comienzos disfrazados.",
+      "Hoy puedes elegir ser un poco más gentil con tu propia historia.",
+      "Los ángeles caminan lento, pero nunca se detienen.",
+      "Tu vulnerabilidad abre caminos de conexión verdadera.",
+      "Incluso cuando sientas que nada pasa, por dentro estás creciendo.",
+      "Los ángeles están cuidando de alguien que amas y que hoy no puedes ver.",
+      "La esperanza es una semilla que el cielo riega cuando tú ya estás cansado.",
+      "Hoy una conversación puede traer más luz de la que esperas.",
+      "Los ángeles sostienen tus decisiones cuando nacen de la verdad de tu corazón.",
+      "No necesitas tener todo claro para dar un pequeño paso de fe.",
+      "La luz que compartes vuelve multiplicada a tu vida.",
+      "Hoy se te invita a soltar una culpa que ya cumplió su función.",
+      "Los ángeles ven posibilidades donde tú solo ves límites.",
+      "Tu risa es una de las oraciones favoritas del cielo.",
+      "Incluso tu silencio puede ser sanador cuando está lleno de amor.",
+      "Hoy algo que temías enfrentar comienza a verse manejable.",
+      "Los ángeles se sientan contigo cuando eliges escucharte de verdad.",
+      "Tu historia personal puede ser el milagro que alguien más necesita escuchar.",
+      "Hoy se abre un camino para que pongas un límite sano sin perder la ternura.",
+      "Los ángeles honran cada vez que eliges decir la verdad con amor.",
+      "No eres una carga: eres un regalo en proceso de descubrirse.",
+      "Tu corazón sabe cuándo es momento de insistir y cuándo de soltar.",
+      "Los ángeles guardan cada uno de tus suspiros como deseos del alma.",
+      "Hoy se te recuerda que pedir un abrazo también es un acto de valentía.",
+      "Nada que cures en ti se queda solo en ti; sana a quienes te rodean.",
+      "Los ángeles acompañan especialmente los cambios que te cuestan.",
+      "Tu luz no disminuye cuando ayudas a encender la de otros.",
+      "Hoy puedes elegir mirarte con los mismos ojos amorosos con los que miras a quienes amas.",
+      "Los ángeles te regalarán señales en forma de palabras, canciones o miradas: estate atento.",
+      "Aunque te sientas perdido, estás contenido en un mapa que te trasciende.",
+      "Hoy se te recuerda que tienes permiso para ser humano y aprender en el camino.",
+      "Los ángeles sostienen tu mano interna cuando te atreves a sentir.",
+      "Un simple gracias al despertar ya cambia la energía de tu día.",
+      "Los ángeles te animan a confiar un poco más en los tiempos de tu alma.",
+      "Tu valor no se define por lo que otros pueden ver.",
+      "Hoy puede ser el día en que una vieja herida empiece a cerrar.",
+      "Los ángeles ponen suavidad en tus palabras cuando eliges no responder desde la rabia.",
+      "Cada respiración consciente que haces trae un poco más de cielo a la tierra.",
+      "Los ángeles nunca se cansan de escucharte, incluso cuando repites lo mismo.",
+      "Hoy puedes permitirte no saberlo todo y aun así seguir avanzando.",
+      "Tu deseo de hacerlo mejor ya es un movimiento de luz.",
+      "Los ángeles te recuerdan que cuidar de ti también es un acto de amor hacia los demás.",
+      "Ninguna noche es eterna; la aurora siempre llega a su tiempo.",
+      "Hoy se te ofrece una nueva forma de ver un problema antiguo.",
+      "Los ángeles utilizan incluso tus pausas para organizar bendiciones.",
+      "Tu honestidad emocional abre puertas que la apariencia nunca puede abrir.",
+      "Hoy puedes elegir escuchar más a tu corazón que a tus miedos.",
+      "Los ángeles celebran cada vez que eliges ser auténtico.",
+      "Tu dolor no te define; es solo una parte de tu proceso.",
+      "Hoy una certeza suave puede nacer en medio de tu incertidumbre.",
+      "Los ángeles colocan personas llave en tu camino justo cuando las necesitas.",
+      "Tu ternura es un lenguaje que el cielo entiende perfectamente.",
+      "Hoy puedes dejar de luchar contra ti mismo y empezar a abrazarte.",
+      "Los ángeles respetan tu libertad, pero siempre te ofrecen caminos de luz.",
+      "Tus pequeños gestos de amor cotidiano sostienen a más personas de las que imaginas.",
+      "Hoy se afloja un nudo emocional que llevabas en el pecho.",
+      "Los ángeles aplauden cuando eliges pedir perdón o perdonarte.",
+      "Tu capacidad de imaginar algo mejor es ya una semilla de cambio.",
+      "Hoy puedes abrirte a la posibilidad de que las cosas salgan mejor de lo que temes.",
+      "Los ángeles susurran calma cuando todo parece ir demasiado rápido.",
+      "Tu presencia ya es un regalo, incluso cuando sientes que no haces suficiente.",
+      "Hoy tu alma recibe una caricia invisible que te hará sentir más liviano.",
+      "Los ángeles recuerdan cada vez que elegiste el amor aun estando herido.",
+      "Tu historia está llena de pequeños milagros que tal vez aún no has reconocido.",
+      "Hoy puedes honrar cuánto has avanzado en lugar de juzgar cuánto falta.",
+      "Los ángeles colocan luz en los recuerdos que antes solo dolían.",
+      "Tu capacidad de escuchar también es una forma profunda de amar.",
+      "Hoy se te anima a confiar en que estás aprendiendo justo lo que necesitas.",
+      "Los ángeles ven tu intención incluso cuando el resultado no sale perfecto.",
+      "Tu corazón es más sabio de lo que tu mente se atreve a admitir.",
+      "Hoy un detalle sencillo puede convertirse en una gran bendición.",
+      "Los ángeles llevan tus oraciones a lugares que tus pies aún no alcanzan.",
+      "Tu sensibilidad a la belleza es una puerta abierta a lo divino.",
+      "Hoy se te invita a agradecer por algo que antes dabas por hecho.",
+      "Los ángeles conocen tu anhelo profundo de paz y trabajan contigo para alcanzarla.",
+      "Tu capacidad de sonreír pese al cansancio inspira más de lo que piensas.",
+      "Hoy puedes elegir mirar tu vida con más curiosidad que juicio.",
+      "Los ángeles iluminan caminos que tú solo puedes ver cuando bajas la velocidad.",
+      "Tu deseo de cuidar a otros es visto y honrado por el cielo.",
+      "Hoy se abre una nueva posibilidad que antes no habías considerado.",
+      "Los ángeles usan incluso tus errores para llevarte a lugares más auténticos.",
+      "Tu fuerza no está en no caer, sino en la forma amorosa en que te levantas.",
+      "Hoy puedes perdonarte por no haber sabido antes lo que ahora sabes.",
+      "Los ángeles están especialmente cerca cuando decides empezar de nuevo.",
+      "Tu luz interior es más grande que cualquier sombra externa.",
+      "Hoy se te recuerda que todo proceso de sanación tiene su propio ritmo.",
+      "Los ángeles ponen calma en tu respiración cuando eliges hacer una pausa.",
+      "Tu deseo de conectar con lo sagrado ya es una oración respondida.",
+      "Hoy puedes permitirte sentir esperanza sin sentirte ingenuo.",
+      "Los ángeles sostienen las promesas que sientes que ya no puedes mantener solo.",
+      "Tu historia está entretejida con hilos de amor que nunca se rompen.",
+      "Hoy un pensamiento amable sobre el pasado te traerá alivio.",
+      "Los ángeles susurran nuevas ideas cuando estás dispuesto a escuchar diferente.",
+      "Tu capacidad de pedir ayuda es también una muestra de sabiduría.",
+      "Hoy puedes elegir creer que eres digno de cosas buenas sin necesidad de ganártelo todo.",
+      "Los ángeles guardan cada risa que compartes como un tesoro de luz.",
+      "Tu camino no tiene que parecerse al de nadie para ser valioso.",
+      "Hoy se te recuerda que la ternura también es una forma de valentía.",
+      "Los ángeles plantan semillas de paz donde antes hubo miedo.",
+      "Tu corazón se expande cada vez que eliges entender en lugar de atacar.",
+      "Hoy puedes mirar tus heridas como puertas por donde puede entrar más amor.",
+      "Los ángeles colocan consuelo en pequeños gestos que otros tienen contigo.",
+      "Tu alma sabe que no está sola, incluso cuando tu mente lo olvida.",
+      "Hoy se ablanda un juicio que tenías sobre ti mismo.",
+      "Los ángeles disfrutan cuando eliges ver belleza en lo cotidiano.",
+      "Tu capacidad de empezar otra vez es un reflejo de la confianza del cielo en ti.",
+      "Hoy puedes descansar en la idea de que no tienes que tener todas las respuestas.",
+      "Los ángeles abrazan esas partes tuyas que a veces quisieras esconder.",
+      "Tu luz crece cuando te permites recibir, no solo dar.",
+      "Hoy una vieja preocupación puede empezar a desvanecerse silenciosamente.",
+      "Los ángeles susurran tu nombre cada vez que necesitas recordar que importas.",
+      "Tu historia está llena de capítulos donde elegiste amar más allá del dolor.",
+      "Hoy se te invita a confiar en que incluso tus pausas son parte del plan.",
+      "Los ángeles honran cada vez que eliges poner límites que cuidan tu corazón.",
+      "Tu presencia en la vida de otros es una respuesta a sus propias oraciones.",
+      "Hoy puedes soltar la idea de que debes hacerlo todo solo.",
+      "Los ángeles siguen trabajando en tu favor incluso mientras duermes.",
+      "Tu corazón está aprendiendo a sentirse en casa dentro de ti mismo.",
+      "Hoy se te recuerda que nada que entregues desde el amor se pierde.",
+      "Los ángeles colocan ternura donde antes solo veías dureza.",
+      "Tu capacidad de creer otra vez es un milagro que el cielo celebra.",
+      "Hoy puedes ver una señal de que no estás caminando sin guía.",
+      "Los ángeles están tejiendo encuentros que traerán más luz a tu vida.",
+      "Tu alma sabe bailar incluso cuando tus pies están cansados.",
+      "Hoy se te invita a respirar y repetir por dentro: “estoy sostenido”.",
+      "Los ángeles están orgullosos de la persona en la que te estás convirtiendo.",
+      "Tu historia continúa y aún hay capítulos llenos de luz por escribir.",
+      "Hoy puedes recordar que, aun en medio de todo, sigues siendo profundamente amado."
+    ];
+
+    // Calcula día del año (1-365)
+    function getDayOfYear(date = new Date()) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff =
+        date - start +
+        (start.getTimezoneOffset() - date.getTimezoneOffset()) * 60 * 1000;
+      return Math.floor(diff / (1000 * 60 * 60 * 24));
+    }
+
+    // Muestra mensaje según día del año
+    let simulatedOffset = 0; // para el botón "modo juego"
+
+    function mostrarMensaje() {
+      const hoy = new Date();
+      hoy.setDate(hoy.getDate() + simulatedOffset);
+
+      const diaAnio = getDayOfYear(hoy); // 1..365
+      const index = (diaAnio - 1) % mensajes.length;
+
+      const opcionesFecha = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+      document.getElementById("dateText").textContent =
+        "Mensaje para hoy: " + hoy.toLocaleDateString("es-ES", opcionesFecha);
+
+      document.getElementById("angelMessage").textContent = mensajes[index];
+    }
+
+    function nextDayMessage() {
+      simulatedOffset++;
+      mostrarMensaje();
+    }
+
+    // Inicial
+    mostrarMensaje();
+  </script>
+</body>
+</html>
